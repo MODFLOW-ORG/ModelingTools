@@ -1,11 +1,12 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="../helpproject.xsl" ?>
-<topic template="Default" modified="2026-09-18T08:50:54.154-04:00" lasteditedby="rbwin" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../helpproject.xsd">
+<topic template="Default" modified="2026-12-03T10:13:18.432-05:00" lasteditedby="rbwinst" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../helpproject.xsd">
   <title translate="true">Run VOROGRIDGEN Dialog Box</title>
   <body>
     <header>
       <para styleclass="Heading1"><text styleclass="Heading1" translate="true">Run VOROGRIDGEN Dialog Box</text></para>
     </header>
+    <para styleclass="Normal"><text styleclass="Normal" translate="true">The Run VOROGRIDGEN dialog box is displayed by selecting &quot;</text><text styleclass="Strong" translate="true">File|Export|Vorogridgen Input Files</text><text styleclass="Normal" translate="true">.&quot;</text></para>
     <para styleclass="Normal"><text styleclass="Normal" translate="true">VOROGRIDGEN is a free utility that creates MODFLOW 6 DISV files based on user supplied input. Such DISV files can be imported into &#160;ModelMuse. VOROGRIDGEN is available at </text><link displaytype="text" defaultstyle="true" type="weblink" href="&lt;%LINK_CAPTION%&gt;" target="_blank" styleclass="Normal" translate="true">https://hydrosymple.com/en/vorogridgen/</link><text styleclass="Normal" translate="true">. It is one of several such utilities.</text></para>
     <para styleclass="Normal"><table styleclass="Default" rowcount="8" colcount="1" style="cell-padding:2px; cell-spacing:2px; border-width:1px; border-spacing:2px; cell-border-width:0px; border-color:#000000; border-style:solid;">
       <tr style="vertical-align:top">
