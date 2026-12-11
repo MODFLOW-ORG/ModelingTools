@@ -1765,6 +1765,10 @@ Begin
        else
        begin
          TmpS := FloatToStrF( Data , ffGeneral , Precision , XDEC ) ;
+         if (Pos(Point, TmpS) = 0) and (XDEC > 0) and (Length(TmpS) < LocalFieldSize) then
+         begin
+           TmpS := TmpS + Point
+         end;
          Dec(Precision)
        end;
      except

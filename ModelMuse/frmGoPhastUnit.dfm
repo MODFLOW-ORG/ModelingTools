@@ -1399,6 +1399,10 @@ inherited frmGoPhast: TfrmGoPhast
           object miOutlineToShapefile: TMenuItem
             Action = acOutlineToShapefile
           end
+          object mniPRTTrackstoShapefile1: TMenuItem
+            Caption = 'PRT Tracks to Shapefile'
+            OnClick = mniPRTTrackstoShapefile1Click
+          end
         end
         object miDataSetstoCSV: TMenuItem
           Caption = 'Data Sets to CSV'

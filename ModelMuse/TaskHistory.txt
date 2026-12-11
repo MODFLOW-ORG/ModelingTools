@@ -36567,5 +36567,180 @@ object TTaskHistory
       Date = 46310.000000000000000000
       Categories.Strings = (
         'PRT')
+    end
+    item
+      Date = 46311.000000000000000000
+    end
+    item
+      Date = 46312.000000000000000000
+    end
+    item
+      Date = 46313.000000000000000000
+    end
+    item
+      Date = 46314.000000000000000000
+    end
+    item
+      Date = 46315.000000000000000000
+    end
+    item
+      Date = 46316.000000000000000000
+    end
+    item
+      Date = 46317.000000000000000000
+    end
+    item
+      Date = 46318.000000000000000000
+    end
+    item
+      Date = 46319.000000000000000000
+    end
+    item
+      Date = 46320.000000000000000000
+    end
+    item
+      Date = 46321.000000000000000000
+    end
+    item
+      Date = 46322.000000000000000000
+    end
+    item
+      Date = 46323.000000000000000000
+    end
+    item
+      Date = 46324.000000000000000000
+    end
+    item
+      Date = 46325.000000000000000000
+    end
+    item
+      Date = 46326.000000000000000000
+    end
+    item
+      Date = 46327.000000000000000000
+    end
+    item
+      Date = 46328.000000000000000000
+    end
+    item
+      Date = 46329.000000000000000000
+    end
+    item
+      Date = 46330.000000000000000000
+    end
+    item
+      Date = 46331.000000000000000000
+    end
+    item
+      Date = 46332.000000000000000000
+    end
+    item
+      Date = 46333.000000000000000000
+    end
+    item
+      Date = 46334.000000000000000000
+    end
+    item
+      Date = 46335.000000000000000000
+    end
+    item
+      Date = 46336.000000000000000000
+    end
+    item
+      Date = 46337.000000000000000000
+    end
+    item
+      Date = 46338.000000000000000000
+    end
+    item
+      Date = 46339.000000000000000000
+    end
+    item
+      Date = 46340.000000000000000000
+    end
+    item
+      Date = 46341.000000000000000000
+    end
+    item
+      Date = 46342.000000000000000000
+    end
+    item
+      Date = 46343.000000000000000000
+    end
+    item
+      Date = 46344.000000000000000000
+    end
+    item
+      Date = 46345.000000000000000000
+    end
+    item
+      Date = 46346.000000000000000000
+    end
+    item
+      Date = 46347.000000000000000000
+    end
+    item
+      Date = 46348.000000000000000000
+    end
+    item
+      Date = 46349.000000000000000000
+    end
+    item
+      Date = 46350.000000000000000000
+    end
+    item
+      Date = 46351.000000000000000000
+    end
+    item
+      Date = 46352.000000000000000000
+    end
+    item
+      Date = 46353.000000000000000000
+    end
+    item
+      Date = 46354.000000000000000000
+    end
+    item
+      Date = 46355.000000000000000000
+    end
+    item
+      Date = 46356.000000000000000000
+    end
+    item
+      Date = 46357.000000000000000000
+    end
+    item
+      Date = 46358.000000000000000000
+    end
+    item
+      Date = 46359.000000000000000000
+      Categories.Strings = (
+        'Documentation')
+    end
+    item
+      Date = 46360.000000000000000000
+    end
+    item
+      Date = 46361.000000000000000000
+    end
+    item
+      Date = 46362.000000000000000000
+    end
+    item
+      Date = 46363.000000000000000000
+    end
+    item
+      Date = 46364.000000000000000000
+    end
+    item
+      Date = 46365.000000000000000000
+    end
+    item
+      Date = 46366.000000000000000000
+      Categories.Strings = (
+        'Export Shapefile'
+        'PRT'
+        'Bug fix'
+        'Dialog boxes')
     end>
 end

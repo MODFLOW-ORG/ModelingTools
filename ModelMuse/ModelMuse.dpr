@@ -979,7 +979,9 @@ uses
   frmSelectDisvFileUnit in 'frmSelectDisvFileUnit.pas' {frmSelectDisvFile},
   frmVOROGRIDGEN_Unit in 'frmVOROGRIDGEN_Unit.pas' {frmVOROGRIDGEN},
   RunVoroGridGenUnit in 'RunVoroGridGenUnit.pas',
-  frmDisvQualityMetricsUnit in 'frmDisvQualityMetricsUnit.pas' {frmDisvQualityMetrics};
+  frmDisvQualityMetricsUnit in 'frmDisvQualityMetricsUnit.pas' {frmDisvQualityMetrics},
+  PrtToShapefileUnit in 'PrtToShapefileUnit.pas',
+  frmPrtToShapefileUnit in 'frmPrtToShapefileUnit.pas' {frmPrtToShapefile};
 
 {$R *.res}
 

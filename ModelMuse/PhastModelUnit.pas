@@ -10577,8 +10577,7 @@ const
 //    '5.4.0.14' Bug Fix: Fixed import of CND package in GWE.
 //               Enhancement: Added support for UTVD in ADV packages for GWT
 //                and GWE.
-
-//               Bug fix: Fixed export of UZT and UWE concentrations.
+//     '5.5.0.0' Bug fix: Fixed export of UZT and UWE concentrations.
 //               Bug fix: Fixed import of MODFLOW 6 models containing more than
 //                one solute transport or energy transport models. Previously
 //                multiple data sets with identical names could be created.
@@ -10612,6 +10611,11 @@ const
 //               Enhancement Added support for PRT models in MODFLOW 6.
 //               Enhancement: The Grid and Mesh Values dialog box now can
 //                display the face numbering used in IFLOWFACE.
+
+//               Bug fix: Added documentation for using "Voronoi" as vertex value
+//                with Vorogridgen.
+//               Enhancement: Addes support for exporting PRT data to
+//                shapefiles.
 
 const
   // version number of ModelMuse.

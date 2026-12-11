@@ -576,6 +576,7 @@ type
     actShowCellConnections: TAction;
     mniShowMeshQuality: TMenuItem;
     actShowDisvQuality: TAction;
+    mniPRTTrackstoShapefile1: TMenuItem;
     procedure tbUndoClick(Sender: TObject);
     procedure acUndoExecute(Sender: TObject);
     procedure tbRedoClick(Sender: TObject);
@@ -791,6 +792,7 @@ type
     procedure actVOROGRIDGENExecute(Sender: TObject);
     procedure dlgOpenImportDisvClose(Sender: TObject);
     procedure dlgOpenImportDisvShow(Sender: TObject);
+    procedure mniPRTTrackstoShapefile1Click(Sender: TObject);
     procedure mniShowCellCenterPointsClick(Sender: TObject);
     procedure mniShowCellConnectionsClick(Sender: TObject);
   private
@@ -2217,7 +2219,8 @@ uses
   frmImportModflow6Unit,
   frmImportSurferGridFilesUnit, frmImportWarningsUnit, Mf6.DisvFileReaderUnit,
   Mf6.CustomMf6PersistentUnit, Modflow6ModelImporter, LayerStructureUnit,
-  frmVOROGRIDGEN_Unit, InterpolationUnit, frmDisvQualityMetricsUnit;
+  frmVOROGRIDGEN_Unit, InterpolationUnit, frmDisvQualityMetricsUnit,
+  frmPrtToShapefileUnit;
 
 const
   StrDisplayOption = 'DisplayOption';
@@ -16040,6 +16043,12 @@ begin
 
 //  Application.HelpJump(HelpKeyword);
 //  HelpRouter.HelpJump('', HelpKeyword);
+end;
+
+procedure TfrmGoPhast.mniPRTTrackstoShapefile1Click(Sender: TObject);
+begin
+  inherited;
+  ShowAForm(TfrmPrtToShapefile);
 end;
 
 procedure TfrmGoPhast.mniShowCellCenterPointsClick(Sender: TObject);
