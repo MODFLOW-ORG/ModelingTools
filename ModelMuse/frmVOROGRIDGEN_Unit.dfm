@@ -2,11 +2,11 @@ inherited frmVOROGRIDGEN: TfrmVOROGRIDGEN
   HelpType = htKeyword
   HelpKeyword = 'Run-VOROGRIDGEN-Dialog-Box'
   Caption = 'Run VOROGRIDGEN'
-  ClientHeight = 377
+  ClientHeight = 432
   ClientWidth = 865
   StyleElements = [seFont, seClient, seBorder]
   ExplicitWidth = 881
-  ExplicitHeight = 416
+  ExplicitHeight = 471
   TextHeight = 18
   object lblOutFileBase: TLabel
     Left = 8
@@ -88,6 +88,13 @@ inherited frmVOROGRIDGEN: TfrmVOROGRIDGEN
       'ymple.com/en/vorogridgen/</a>'
     SuperSubScriptRatio = 0.666666666666666600
   end
+  object lblNumThreads: TLabel
+    Left = 441
+    Top = 328
+    Width = 228
+    Height = 18
+    Caption = 'Number of Threads (numthreads)'
+  end
   object fedOutFileBase: TJvFilenameEdit
     Left = 8
     Top = 113
@@ -148,7 +155,7 @@ inherited frmVOROGRIDGEN: TfrmVOROGRIDGEN
   end
   object cbNsdim: TCheckBox
     Left = 441
-    Top = 88
+    Top = 84
     Width = 17
     Height = 17
     TabOrder = 5
@@ -235,7 +242,7 @@ inherited frmVOROGRIDGEN: TfrmVOROGRIDGEN
   end
   object cbSafety: TCheckBox
     Left = 441
-    Top = 304
+    Top = 305
     Width = 17
     Height = 17
     TabOrder = 13
@@ -243,12 +250,13 @@ inherited frmVOROGRIDGEN: TfrmVOROGRIDGEN
   end
   object pnlBottom: TPanel
     Left = 0
-    Top = 335
+    Top = 390
     Width = 865
     Height = 42
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 14
+    ExplicitTop = 335
     DesignSize = (
       865
       42)
@@ -294,5 +302,28 @@ inherited frmVOROGRIDGEN: TfrmVOROGRIDGEN
     TabOrder = 15
     Text = 'fedVorogridGen'
     OnChange = fedVorogridGenChange
+  end
+  object cbNumThreads: TCheckBox
+    Left = 441
+    Top = 351
+    Width = 17
+    Height = 17
+    TabOrder = 16
+    OnClick = cbNumThreadsClick
+  end
+  object rdeNumThreads: TRbwDataEntry
+    Left = 473
+    Top = 352
+    Width = 145
+    Height = 22
+    Color = clBtnFace
+    Enabled = False
+    TabOrder = 17
+    Text = '1'
+    DataType = dtInteger
+    Max = 1E18
+    Min = 1.000000000000000000
+    CheckMin = True
+    ChangeDisabledColor = True
   end
 end

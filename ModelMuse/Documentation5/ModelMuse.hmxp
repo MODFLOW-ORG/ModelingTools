@@ -143,7 +143,7 @@
       <config-value name="deffont">font-family:'MS Sans Serif'; font-size:8pt; color:#000000;</config-value>
       <config-value name="contents"></config-value>
       <config-value name="topicprefix"></config-value>
-      <config-value name="autohelpstart">4565</config-value>
+      <config-value name="autohelpstart">4566</config-value>
       <config-value name="autohelpincrement">1</config-value>
       <config-value name="autohelpanchor">1</config-value>
       <config-value name="searchpath">.\;.\Used Images\;.\ScreenShots\;.\ModflowGuide\;.\Topics\Invisible\;.\ModflowGuide\Figures\;.\Topics\</config-value>
@@ -652,7 +652,7 @@ document.write('</frameset>');
       </config-group>
       <config-group name="rbwin">
         <config-group name="project">
-          <config-value name="lastexport">3</config-value>
+          <config-value name="lastexport">0</config-value>
         </config-group>
       </config-group>
     </config-group>
@@ -1671,6 +1671,7 @@ document.write('</frameset>');
       <helpcontext-number href="PRT-Particle-Tracking-Model" value="4540"/>
       <helpcontext-number href="Prt-Tracks-Display-Pane" value="4545"/>
       <helpcontext-number href="Prt-Tracks-Display-Pane#LimitByChoices" value="4547"/>
+      <helpcontext-number href="PRT-Tracks-to-Shapefile-Dialog" value="4566"/>
       <helpcontext-number href="Pumping-Rate-Interpretation" value="4514"/>
       <helpcontext-number href="Quick_Start_Guide" value="3386"/>
       <helpcontext-number href="RadToDeg" value="1400"/>

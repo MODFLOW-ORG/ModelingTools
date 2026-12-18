@@ -40,6 +40,9 @@ type
     fedVorogridGen: TJvFilenameEdit;
     lblVoroGridGen: TLabel;
     jvhtlblVoroGridGet: TJvHTLabel;
+    cbNumThreads: TCheckBox;
+    rdeNumThreads: TRbwDataEntry;
+    lblNumThreads: TLabel;
     procedure FormDestroy(Sender: TObject); override;
     procedure FormCreate(Sender: TObject); override;
     procedure btnOKClick(Sender: TObject);
@@ -47,6 +50,7 @@ type
     procedure cblLloydFacClick(Sender: TObject);
     procedure cbMaxLloydClick(Sender: TObject);
     procedure cbNsdimClick(Sender: TObject);
+    procedure cbNumThreadsClick(Sender: TObject);
     procedure cbSafetyClick(Sender: TObject);
     procedure fedVorogridGenChange(Sender: TObject);
   private
@@ -110,6 +114,8 @@ begin
   rdelLloydFac.RealValue := FVorogridGenOptions.LloydFactor;
   cbSafety.Checked := FVorogridGenOptions.SafetyUsed;
   seSafety.AsInteger := FVorogridGenOptions.Safety;
+  cbNumThreads.Checked := FVorogridGenOptions.NumThreadsUsed;
+  rdeNumThreads.IntegerValue := FVorogridGenOptions.NumThreads;
 end;
 
 procedure TfrmVOROGRIDGEN.FormCreate(Sender: TObject);
@@ -176,6 +182,12 @@ begin
   rdeNsdim.Enabled := cbNsdim.Checked;
 end;
 
+procedure TfrmVOROGRIDGEN.cbNumThreadsClick(Sender: TObject);
+begin
+  inherited;
+  rdeNumThreads.Enabled := cbNumThreads.Checked;
+end;
+
 procedure TfrmVOROGRIDGEN.cbSafetyClick(Sender: TObject);
 begin
   inherited;
@@ -212,6 +224,8 @@ begin
   FVorogridGenOptions.LloydFactor := rdelLloydFac.RealValue;
   FVorogridGenOptions.SafetyUsed := cbSafety.Checked;
   FVorogridGenOptions.Safety := seSafety.AsInteger;
+  FVorogridGenOptions.NumThreadsUsed := cbNumThreads.Checked;
+  FVorogridGenOptions.NumThreads := rdeNumThreads.IntegerValue;
 
   RunVorGridGen(FVorogridGenOptions);
 
@@ -247,17 +261,15 @@ end;
 procedure TUndoVorogridGenOptions.DoCommand;
 begin
   inherited;
-  frmGoPhast.PhastModel.VorogridGenOptions.Assign(FNewVorogridGenOptions);
+  frmGoPhast.PhastModel.VorogridGenOptions := (FNewVorogridGenOptions);
 end;
 
 procedure TUndoVorogridGenOptions.Undo;
 begin
-  frmGoPhast.PhastModel.VorogridGenOptions.Assign(FOldVorogridGenOptions);
+  frmGoPhast.PhastModel.VorogridGenOptions := (FNewVorogridGenOptions);
   inherited;
-
 end;
 
 initialization
-  VoroGridGenDate := EncodeDate(2026, 2,8);
-
+  VoroGridGenDate := EncodeDate(2026, 10,24);
 end.

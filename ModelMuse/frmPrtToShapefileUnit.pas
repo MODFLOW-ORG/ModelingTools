@@ -5,7 +5,7 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, frmCustomGoPhastUnit, Vcl.StdCtrls,
-  Vcl.ExtCtrls, Vcl.Mask, JvExMask, JvToolEdit, Vcl.Buttons;
+  Vcl.ExtCtrls, Vcl.Mask, JvExMask, JvToolEdit, Vcl.Buttons, System.UITypes;
 
 type
   TfrmPrtToShapefile = class(TfrmCustomGoPhast)
@@ -15,6 +15,7 @@ type
     btnHelp: TBitBtn;
     btnCancel: TBitBtn;
     btnOK: TBitBtn;
+    rgExportType: TRadioGroup;
     procedure btnOKClick(Sender: TObject);
   private
     procedure SetData;
@@ -72,12 +73,14 @@ end;
 
 procedure TfrmPrtToShapefile.SetData;
 var
-  TrackDisplayer: TPrtTrackDisplayer;
+  ExportParameters: TPrtExportParameters;
 begin
-  TrackDisplayer := frmGoPhast.PhastModel.PrtTracks;
+  ExportParameters.TrackDisplayer := frmGoPhast.PhastModel.PrtTracks;
+  ExportParameters.FileName := fedShapefileName.FileName;
+  ExportParameters.PrtValueToExport := TPrtValueToExport(rgExportValue.ItemIndex);
+  ExportParameters.ShapeTypeToExport := TShapeTypeToExport(rgExportType.ItemIndex);
   try
-    ExportPrtToShapefile(TrackDisplayer, fedShapefileName.FileName,
-      TPrtValueToExport(rgExportValue.ItemIndex));
+    ExportPrtToShapefile(ExportParameters);
   except on E: Exception do
     begin
       Beep;

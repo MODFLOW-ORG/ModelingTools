@@ -10616,6 +10616,12 @@ const
 //                with Vorogridgen.
 //               Enhancement: Addes support for exporting PRT data to
 //                shapefiles.
+//               Bug fix: When using Vorogridgen, ModelMuse now defines a
+//                zone that defines a default cell size for the entire model.
+//               Bug fix: When using Vorogridgen, Vorogridgen is now always
+//                started in the directory that contains the input files
+//                for Vorogridgen.
+//               Enhancement: ModelMuse now supports the numthreads option.
 
 const
   // version number of ModelMuse.

@@ -1,6 +1,10 @@
 inherited frmPrtToShapefile: TfrmPrtToShapefile
-  Caption = 'frmPrtToShapefile'
+  HelpType = htKeyword
+  HelpKeyword = 'PRT-Tracks-to-Shapefile-Dialog'
+  Caption = 'PRT Tracks to Shapefile'
+  ClientHeight = 180
   StyleElements = [seFont, seClient, seBorder]
+  ExplicitHeight = 219
   TextHeight = 18
   object lblShapefileName: TLabel
     Left = 8
@@ -20,11 +24,11 @@ inherited frmPrtToShapefile: TfrmPrtToShapefile
     Text = ''
   end
   object rgExportValue: TRadioGroup
-    Left = 8
+    Left = 0
     Top = 64
     Width = 241
     Height = 105
-    Caption = 'Value Written at Each Point'
+    Caption = 'Value wWritten at each point'
     ItemIndex = 0
     Items.Strings = (
       'Reason'
@@ -34,8 +38,8 @@ inherited frmPrtToShapefile: TfrmPrtToShapefile
     TabOrder = 1
   end
   object btnHelp: TBitBtn
-    Left = 494
-    Top = 159
+    Left = 490
+    Top = 135
     Width = 82
     Height = 34
     Anchors = [akTop, akRight]
@@ -44,8 +48,8 @@ inherited frmPrtToShapefile: TfrmPrtToShapefile
     TabOrder = 2
   end
   object btnCancel: TBitBtn
-    Left = 670
-    Top = 159
+    Left = 666
+    Top = 135
     Width = 82
     Height = 34
     Anchors = [akTop, akRight]
@@ -54,8 +58,8 @@ inherited frmPrtToShapefile: TfrmPrtToShapefile
     TabOrder = 3
   end
   object btnOK: TBitBtn
-    Left = 582
-    Top = 159
+    Left = 578
+    Top = 135
     Width = 82
     Height = 34
     Anchors = [akTop, akRight]
@@ -63,5 +67,17 @@ inherited frmPrtToShapefile: TfrmPrtToShapefile
     NumGlyphs = 2
     TabOrder = 4
     OnClick = btnOKClick
+  end
+  object rgExportType: TRadioGroup
+    Left = 247
+    Top = 64
+    Width = 185
+    Height = 105
+    Caption = 'Export as'
+    ItemIndex = 1
+    Items.Strings = (
+      'Points'
+      'Lines')
+    TabOrder = 5
   end
 end

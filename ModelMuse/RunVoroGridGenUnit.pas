@@ -25,6 +25,8 @@ type
     FStoredMaxCentroidSeparation: TRealStorage;
     FEpsLloydUsed: Boolean;
     FMaxLloydUsed: Boolean;
+    FNumThreadsUsed: Boolean;
+    FNumThreads: Integer;
     function GetEpsLloyd: Double;
     function GetLloydFactor: double;
     function GetMaxCentroidSeparation: double;
@@ -48,6 +50,8 @@ type
     procedure SetStoredMaxCentroidSeparation(const Value: TRealStorage);
     procedure SetStoredPolyGrowthRate(const Value: TRealStorage);
     procedure SetVoroGridGenLocation(const Value: string);
+    procedure SetNumThreads(const Value: Integer);
+    procedure SetNumThreadsUsed(const Value: Boolean);
   public
     procedure Assign(Source: TPersistent); override;
     Constructor Create(InvalidateModelEvent: TNotifyEvent);
@@ -73,6 +77,8 @@ type
     property StoredPolyGrowthRate: TRealStorage read FStoredPolyGrowthRate write SetStoredPolyGrowthRate;
     property StoredEpsLloyd: TRealStorage read FStoredEpsLloyd write SetStoredEpsLloyd;
     property StoredLloydFactor: TRealStorage read FStoredLloydFactor write SetStoredLloydFactor;
+    property NumThreadsUsed: Boolean read FNumThreadsUsed write SetNumThreadsUsed;
+    property NumThreads: Integer read FNumThreads write SetNumThreads;
   end;
 
   EVoroGridGenError = class(Exception);
@@ -234,6 +240,7 @@ begin
 //          BlnFile.Add(Format(SObjectNameSectionNumber, [AScreenObject.Name, SecIndex+1]));
           if SecIndex = BoundarySectionIndex then
           begin
+            // define model boundary
             BlnFile.Add(AScreenObject.SectionLength[SecIndex].ToString);
             AddLinesToBln;
             if AScreenObject.SectionCount > 1 then
@@ -249,6 +256,25 @@ begin
             ControlFile.Add('START OUTER_BOUNDARY');
             ControlFile.Add('  bln_file=' + ExtractFileName(FileName));
             ControlFile.Add('END OUTER_BOUNDARY');
+            ControlFile.Add('');
+
+            // set cell size for model
+            BlnFile.Add(AScreenObject.SectionLength[SecIndex].ToString);
+            AddLinesToBln;
+            if AScreenObject.SectionCount > 1 then
+            begin
+              FileName := BaseName + '_' + AScreenObject.Name + '_' + 'Section_' + (SecIndex+1).ToString + Format('_line_%d.bln', [LineIndex]);
+            end
+            else
+            begin
+              FileName := BaseName +  '_' + AScreenObject.Name + Format('_line_%d.bln', [LineIndex]);
+            end;
+
+            BlnFile.SaveToFile(FileName);
+            ControlFile.Add('START INNER_POLYGON');
+            ControlFile.Add('  bln_file=' + ExtractFileName(FileName));
+            ControlFile.Add('  max_centroid_separation=' + FloatToStr(AScreenObject.StoredCentroidSeparation.Value));
+            ControlFile.Add('END INNER_POLYGON');
             ControlFile.Add('');
           end
           else if AScreenObject.SectionClosed[SecIndex] then
@@ -452,6 +478,10 @@ begin
     begin
       ControlFile.Add('  safety=' + IntToStr(Options.Safety));
     end;
+    if Options.NumThreadsUsed then
+    begin
+      ControlFile.Add('  numthreads=' + IntToStr(Options.NumThreads));
+    end;
     ControlFile.Add('END CONTROL');
 
     FileName := BaseName + '_vorogridgen.in';
@@ -470,6 +500,7 @@ begin
       TFile.Delete(DisvFileName);
     end;
 
+    TDirectory.SetCurrentDirectory(ExtractFileDir(FileName));
     RunAProgram('"' + FileName + '"');
 
     if Warnings then
@@ -515,7 +546,9 @@ begin
     SafetyUsed := SourceOptions.SafetyUsed;
     Safety := SourceOptions.Safety;
     VoroGridGenLocation := SourceOptions.VoroGridGenLocation;
-  end
+    NumThreadsUsed := SourceOptions.NumThreadsUsed;
+    NumThreads := SourceOptions.NumThreads;
+ end
   else
   begin
     inherited;
@@ -578,6 +611,8 @@ begin
   LloydFactor := 0.2;
   SafetyUsed := False;
   Safety := 0;
+  NumThreadsUsed := False;
+  NumThreads := 4;
 end;
 
 procedure TVorogridGenOptions.SetBaseFileName(const Value: string);
@@ -623,6 +658,16 @@ end;
 procedure TVorogridGenOptions.SetMaxLloydUsed(const Value: Boolean);
 begin
   SetBooleanProperty(FMaxLloydUsed, Value);
+end;
+
+procedure TVorogridGenOptions.SetNumThreads(const Value: Integer);
+begin
+  FNumThreads := Value;
+end;
+
+procedure TVorogridGenOptions.SetNumThreadsUsed(const Value: Boolean);
+begin
+  FNumThreadsUsed := Value;
 end;
 
 procedure TVorogridGenOptions.SetPolyGrowthRate(const Value: double);

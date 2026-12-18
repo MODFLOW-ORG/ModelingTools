@@ -36742,5 +36742,43 @@ object TTaskHistory
         'PRT'
         'Bug fix'
         'Dialog boxes')
+    end
+    item
+      Date = 46367.000000000000000000
+      Categories.Strings = (
+        'Documentation'
+        'Dialog boxes'
+        'Export Shapefile'
+        'PRT')
+    end
+    item
+      Date = 46368.000000000000000000
+    end
+    item
+      Date = 46369.000000000000000000
+    end
+    item
+      Date = 46370.000000000000000000
+    end
+    item
+      Date = 46371.000000000000000000
+    end
+    item
+      Date = 46372.000000000000000000
+    end
+    item
+      Date = 46373.000000000000000000
+      Categories.Strings = (
+        'Video'
+        'Bug fix'
+        'PRT'
+        'DISV'
+        'Documentation'
+        'Dialog boxes')
+    end
+    item
+      Date = 46374.000000000000000000
+      Categories.Strings = (
+        'Video')
     end>
 end

@@ -7,9 +7,15 @@ uses
 
 type
   TPrtValueToExport = (preReason, preZone, preStatus, preTime);
+  TShapeTypeToExport = (sttoPoints, sttoLines);
+  TPrtExportParameters = record
+    TrackDisplayer: TPrtTrackDisplayer;
+    FileName: string;
+    PrtValueToExport: TPrtValueToExport;
+    ShapeTypeToExport: TShapeTypeToExport;
+  end;
 
-function ExportPrtToShapefile(TrackDisplayer: TPrtTrackDisplayer;
-  const FileName: string; PrtValueToExport: TPrtValueToExport): Boolean;
+procedure ExportPrtToShapefile(ExportParameters: TPrtExportParameters);
 
 implementation
 
@@ -33,8 +39,7 @@ begin
 end;
 
 
-function ExportPrtToShapefile(TrackDisplayer: TPrtTrackDisplayer;
-  const FileName: string; PrtValueToExport: TPrtValueToExport): Boolean;
+procedure ExportPrtToShapefile(ExportParameters: TPrtExportParameters);
 var
   Fields: TStringList;
   ATrackList: TPrtTrackList;
@@ -46,23 +51,47 @@ var
   TrackPoint: TPrtTrackPoint;
   ShapeDataBase: TXBase;
   IndexFileName: string;
+  ShapeType: Integer;
+  TrackDisplayer: TPrtTrackDisplayer;
 begin
-  result := False;
-  if TrackDisplayer.PrtTrackDisplayLimits.PlotTypes = [] then
-  begin
-    Exit;
-  end;
-
+  TrackDisplayer := ExportParameters.TrackDisplayer;
   Fields := TStringList.Create;
-  ShapeFileWriter := TShapefileGeometryWriter.Create(stPolyLineZ, True);
+  ShapeType := stNull;
+  case ExportParameters.ShapeTypeToExport of
+    sttoPoints: ShapeType := stPointZ;
+    sttoLines: ShapeType := stPolyLineZ;
+    else Assert(False);
+  end;
+  ShapeFileWriter := TShapefileGeometryWriter.Create(ShapeType, True);
   ShapeDataBase := TXBase.Create(nil);
   try
-    Fields.Add('ID=N');
-    Fields.Add('IPRP=N');
-    Fields.Add('IRPT=N');
-    Fields.Add('STARTT=N18,10');
+    case ExportParameters.ShapeTypeToExport of
+      sttoPoints:
+        begin
+          Fields.Add('ID=N');
+          Fields.Add('IPRP=N');
+          Fields.Add('IRPT=N');
+          Fields.Add('TRELEASE=N18,10');
+          Fields.Add('KPER=N');
+          Fields.Add('KSTP=N');
+          Fields.Add('ILAY=N');
+          Fields.Add('ICELL=N');
+          Fields.Add('IZONE=N');
+          Fields.Add('ISTATUS=N');
+          Fields.Add('IREASON=N');
+          Fields.Add('TIME=N18,10');
+        end;
+      sttoLines:
+        begin
+          Fields.Add('ID=N');
+          Fields.Add('IPRP=N');
+          Fields.Add('IRPT=N');
+          Fields.Add('TRELEASE=N18,10');
+        end;
+      else Assert(False);
+    end;
 
-    InitializeDataBase(FileName, ShapeDataBase, Fields);
+    InitializeDataBase(ExportParameters.FileName, ShapeDataBase, Fields);
     ID := 0;
     for var PrtIndex := 0 to TrackDisplayer.Tracks.IprpCount - 1 do
     begin
@@ -75,55 +104,114 @@ begin
           if ATrack.Count > 0 then
           begin
             Inc(ID);
-            Shape := TShapeObject.Create;
-            Shape.FShapeType := stPolyLineZ;
-            ShapeFileWriter.AddShape(Shape);
-            SetLength(Shape.FPoints, ATrack.Count);
-            SetLength(Shape.FMArray, ATrack.Count);
-            SetLength(Shape.FZArray, ATrack.Count);
-            Shape.FNumPoints := ATrack.Count;
+            case ExportParameters.ShapeTypeToExport of
+              sttoPoints:
+                begin
+                  for var PointIndex := 0 to ATrack.Count - 1 do
+                    begin
+                    Shape := TShapeObject.Create;
+                    Shape.FShapeType := ShapeType;
+                    ShapeFileWriter.AddShape(Shape);
+                    SetLength(Shape.FPoints, 1);
+                    SetLength(Shape.FMArray, 1);
+                    SetLength(Shape.FZArray, 1);
+                    Shape.FNumPoints := 1;
 
-            for var PointIndex := 0 to ATrack.Count - 1 do
-            begin
-              TrackPoint := ATrack[PointIndex];
-              AShapePoint.X := TrackPoint.X;
-              AShapePoint.Y := TrackPoint.Y;
-              Shape.FPoints[PointIndex] := AShapePoint;
-              case PrtValueToExport of
-                preReason:
-                  begin
-                    Shape.FMArray[PointIndex] := TrackPoint.IREASON;
-                  end;
-                preZone:
-                  begin
-                    Shape.FMArray[PointIndex] := TrackPoint.IZONE;
-                  end;
-                preStatus:
-                  begin
-                    Shape.FMArray[PointIndex] := TrackPoint.ISTATUS;
-                  end;
-                preTime:
-                  begin
-                    Shape.FMArray[PointIndex] := TrackPoint.T;
-                  end;
-              end;
+                    TrackPoint := ATrack[PointIndex];
+                    AShapePoint.X := TrackPoint.X;
+                    AShapePoint.Y := TrackPoint.Y;
+                    Shape.FPoints[0] := AShapePoint;
+                    Shape.FMArray[0] := 0;
+                    case ExportParameters.PrtValueToExport of
+                      preReason:
+                        begin
+                          Shape.FMArray[0] := TrackPoint.IREASON;
+                        end;
+                      preZone:
+                        begin
+                          Shape.FMArray[0] := TrackPoint.IZONE;
+                        end;
+                      preStatus:
+                        begin
+                          Shape.FMArray[0] := TrackPoint.ISTATUS;
+                        end;
+                      preTime:
+                        begin
+                          Shape.FMArray[0] := TrackPoint.T;
+                        end;
+                    end;
+                    Shape.FZArray[0] := TrackPoint.Z;
 
-              Shape.FZArray[PointIndex] := TrackPoint.Z;
+                    ShapeDataBase.AppendBlank;
+                    ShapeDataBase.UpdFieldInt('ID', ID);
+                    ShapeDataBase.UpdFieldInt('IPRP', PrtIndex);
+                    ShapeDataBase.UpdFieldInt('IRPT', PrpIndex);
+                    ShapeDataBase.UpdFieldNum('TRELEASE', ATrack.ReleaseTime);
+                    ShapeDataBase.UpdFieldInt('KPER', TrackPoint.KPER);
+                    ShapeDataBase.UpdFieldInt('KSTP', TrackPoint.KSTP);
+                    ShapeDataBase.UpdFieldInt('ILAY', TrackPoint.ILAY);
+                    ShapeDataBase.UpdFieldInt('ICELL', TrackPoint.ICELL);
+                    ShapeDataBase.UpdFieldInt('IZONE', TrackPoint.IZONE);
+                    ShapeDataBase.UpdFieldInt('ISTATUS', TrackPoint.ISTATUS);
+                    ShapeDataBase.UpdFieldInt('IREASON', TrackPoint.IREASON);
+                    ShapeDataBase.UpdFieldNum('TIME', TrackPoint.T);
+                    ShapeDataBase.PostChanges;
+                  end;
+                end;
+              sttoLines:
+                begin
+                  Shape := TShapeObject.Create;
+                  Shape.FShapeType := ShapeType;
+                  ShapeFileWriter.AddShape(Shape);
+                  SetLength(Shape.FPoints, ATrack.Count);
+                  SetLength(Shape.FMArray, ATrack.Count);
+                  SetLength(Shape.FZArray, ATrack.Count);
+                  Shape.FNumPoints := ATrack.Count;
+
+                  for var PointIndex := 0 to ATrack.Count - 1 do
+                  begin
+                    TrackPoint := ATrack[PointIndex];
+                    AShapePoint.X := TrackPoint.X;
+                    AShapePoint.Y := TrackPoint.Y;
+                    Shape.FPoints[PointIndex] := AShapePoint;
+                    case ExportParameters.PrtValueToExport of
+                      preReason:
+                        begin
+                          Shape.FMArray[PointIndex] := TrackPoint.IREASON;
+                        end;
+                      preZone:
+                        begin
+                          Shape.FMArray[PointIndex] := TrackPoint.IZONE;
+                        end;
+                      preStatus:
+                        begin
+                          Shape.FMArray[PointIndex] := TrackPoint.ISTATUS;
+                        end;
+                      preTime:
+                        begin
+                          Shape.FMArray[PointIndex] := TrackPoint.T;
+                        end;
+                    end;
+
+                    Shape.FZArray[PointIndex] := TrackPoint.Z;
+                  end;
+
+                  ShapeDataBase.AppendBlank;
+                  ShapeDataBase.UpdFieldInt('ID', ID);
+                  ShapeDataBase.UpdFieldInt('IPRP', PrtIndex);
+                  ShapeDataBase.UpdFieldInt('IRPT', PrpIndex);
+                  ShapeDataBase.UpdFieldNum('TRELEASE', ATrack.ReleaseTime);
+                  ShapeDataBase.PostChanges;
+                end
+              else Assert(False);
             end;
 
-            ShapeDataBase.AppendBlank;
-            ShapeDataBase.UpdFieldInt('ID', ID);
-            ShapeDataBase.UpdFieldInt('IPRP', PrtIndex);
-            ShapeDataBase.UpdFieldInt('IRPT', PrpIndex);
-            ShapeDataBase.UpdFieldNum('STARTT', ATrack.ReleaseTime);
-            ShapeDataBase.PostChanges;
           end;
         end;
       end;
     end;
-    IndexFileName := ChangeFileExt(FileName, '.shx');
-    ShapeFileWriter.WriteToFile(FileName, IndexFileName);
-    result := True;
+    IndexFileName := ChangeFileExt(ExportParameters.FileName, '.shx');
+    ShapeFileWriter.WriteToFile(ExportParameters.FileName, IndexFileName);
   finally
     Fields.Free;
     ShapeFileWriter.Free;
