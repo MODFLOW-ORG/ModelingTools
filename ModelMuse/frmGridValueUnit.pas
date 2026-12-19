@@ -1466,6 +1466,10 @@ begin
     else
       Assert(False);
     end;
+  end
+  else
+  begin
+    Exit;
   end;
   rrlEndPoint.Visible := EndPoints.Visible and (EndPointQuadTree.Count > 0);
   if rrlEndPoint.Visible then
@@ -1783,7 +1787,12 @@ begin
     else
       Assert(False);
     end;
+  end
+  else
+  begin
+    Exit;
   end;
+
   if PathQuadTree.Count = 0 then
   begin
     ClearGrid;
@@ -2113,6 +2122,10 @@ begin
     else
       Assert(False);
     end;
+  end
+  else
+  begin
+    Exit;
   end;
   if TracksQuadTree.Count = 0 then
   begin

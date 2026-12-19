@@ -10622,6 +10622,8 @@ const
 //                started in the directory that contains the input files
 //                for Vorogridgen.
 //               Enhancement: ModelMuse now supports the numthreads option.
+//               Bug fix: Fixed display of PRT data when the PRT tracks
+//                are not visisble.
 
 const
   // version number of ModelMuse.
